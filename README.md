@@ -23,7 +23,8 @@ python3.12 -m venv .venv
 .venv/bin/python main.py
 ```
 
-The simulation uses `solar_system_orbital_parameters.yaml` by default. Choose another configuration with `--config` (or `-c`):
+Without an explicit configuration, the graphical app asks which system to launch
+from `orbital-data-yaml/`. Choose a specific configuration with `--config` (or `-c`):
 
 ```sh
 .venv/bin/python main.py --config /path/to/your-system.yaml
@@ -54,7 +55,8 @@ py -3.12 -m venv .venv
 .\build_windows.ps1
 ```
 
-The output is `dist\orbital-sim.exe`. The packaged app includes the default YAML file; pass `--config` to use a different one.
+The output is `dist\orbital-sim.exe`. The packaged app includes all YAML files in
+`orbital-data-yaml/` and asks which system to launch.
 
 ## Controls
 

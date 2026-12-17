@@ -919,7 +919,7 @@ def display_available() -> bool:
     return True
 
 
-def choose_yaml(folder: Path) -> Path:
+def choose_yaml(folder: Path) -> Path | None:
     candidates = sorted(folder.glob("*.yaml"), key=lambda p: p.stem.lower()) if folder.exists() else []
     if not candidates:
         raise FileNotFoundError(f"No YAML files found in {folder}")
@@ -940,11 +940,11 @@ def choose_yaml(folder: Path) -> Path:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-                return candidates[selected]
+                return None
             if event.type == pygame.KEYDOWN:
                 if event.key in (pygame.K_ESCAPE, pygame.K_q):
                     pygame.quit()
-                    return candidates[selected]
+                    return None
                 if event.key == pygame.K_UP:
                     selected = (selected - 1) % len(candidates)
                 elif event.key == pygame.K_DOWN:
@@ -954,13 +954,14 @@ def choose_yaml(folder: Path) -> Path:
                     return candidates[selected]
 
         screen.fill((8, 10, 22))
-        screen.blit(title_font.render("Select Orbital System", True, (255, 255, 255)), (40, 35))
-        screen.blit(font.render("Use UP/DOWN and press ENTER", True, (180, 190, 210)), (40, 82))
+        screen.blit(title_font.render("Choose a configuration to launch", True, (255, 255, 255)), (40, 35))
+        screen.blit(font.render("Use UP/DOWN and ENTER to launch; ESC to quit", True, (180, 190, 210)), (40, 82))
         y = 140
         for i, path in enumerate(candidates):
             color = (255, 220, 100) if i == selected else (220, 225, 235)
             prefix = "> " if i == selected else "  "
-            screen.blit(font.render(prefix + readable_name(path), True, color), (55, y))
+            label = f"{readable_name(path)} ({path.name})"
+            screen.blit(font.render(prefix + label, True, color), (55, y))
             y += 42
         pygame.display.flip()
         clock.tick(30)
@@ -1024,6 +1025,9 @@ def main(argv: list[str] | None = None) -> int:
             except (OSError, pygame.error) as exc:
                 log(f"Could not open YAML menu: {exc}")
                 yaml_path = yaml_folder / "solar_system_orbital_parameters.yaml"
+            if yaml_path is None:
+                log("Configuration selection cancelled")
+                return 0
         else:
             yaml_path = yaml_folder / "solar_system_orbital_parameters.yaml"
             if not yaml_path.exists():

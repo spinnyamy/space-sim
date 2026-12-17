@@ -42,9 +42,7 @@ Windows build:
 
 Both build scripts use PyInstaller to create `dist/orbital-sim` or `dist\orbital-sim.exe`. The Linux build requires `binutils` and `libglu1-mesa`; the Windows build requires the virtual environment and Python 3.12.
 
-The packaged build and build scripts/spec currently expect `solar_system_orbital_parameters.yaml` at the repository root. The Solar System YAML is currently stored at `orbital-data-yaml/solar_system_orbital_parameters.yaml`; update the packaging `--add-data` entries or restore/copy the file to the expected root location before packaging.
-
-When no `--config` is supplied in a graphical environment, the app opens a YAML selection menu over `orbital-data-yaml/`. `--config` bypasses the menu. Use `--headless-seconds N` or `SPACE_SIM_HEADLESS_SECONDS=N` for console-only runs.
+The build scripts/spec package the complete `orbital-data-yaml/` folder. When no `--config` is supplied in a graphical environment, the app asks which YAML to launch; Escape cancels. `--config` bypasses the menu. Use `--headless-seconds N` or `SPACE_SIM_HEADLESS_SECONDS=N` for console-only runs.
 
 ## Validation
 
