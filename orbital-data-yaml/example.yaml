@@ -1,0 +1,134 @@
+# Example TRAPPIST-1 system
+# Approximate J2000-era catalog values suitable for an N-body simulation.
+metadata:
+  title: TRAPPIST-1
+  center_body: TRAPPIST-1
+  epoch: "J2000.0"
+  units:
+    distance: km
+    angles: degrees
+    mass: kg
+    radius: km
+    gravitational_parameter: km^3/s^2
+
+trappist_1:
+  name: TRAPPIST-1
+  type: star
+  is_center: true
+  color: "#FFD7A1"
+  physical_parameters:
+    mass_kg: 1.775e29
+    equatorial_radius_km: 82930
+    gravitational_parameter_km3_s2: 1.184e10
+  orbital_parameters:
+    semi_major_axis_km: 0
+    eccentricity: 0
+    inclination_deg: 0
+    longitude_of_ascending_node_deg: 0
+    argument_of_periapsis_deg: 0
+    mean_anomaly_deg: 0
+  planets:
+    - name: TRAPPIST-1 b
+      type: terrestrial
+      parent: TRAPPIST-1
+      color: "#C4A484"
+      physical_parameters:
+        mass_kg: 8.205e24
+        mean_radius_km: 7113
+      orbital_parameters:
+        semi_major_axis_km: 1726570
+        eccentricity: 0.00622
+        inclination_deg: 89.728
+        longitude_of_ascending_node_deg: 0
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 203
+
+    - name: TRAPPIST-1 c
+      type: terrestrial
+      parent: TRAPPIST-1
+      color: "#AFA58F"
+      physical_parameters:
+        mass_kg: 7.811e24
+        mean_radius_km: 6992
+      orbital_parameters:
+        semi_major_axis_km: 2363850
+        eccentricity: 0.00654
+        inclination_deg: 89.778
+        longitude_of_ascending_node_deg: 0
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 36
+
+    - name: TRAPPIST-1 d
+      type: terrestrial
+      parent: TRAPPIST-1
+      color: "#B98268"
+      physical_parameters:
+        mass_kg: 2.317e24
+        mean_radius_km: 5028
+      orbital_parameters:
+        semi_major_axis_km: 3332100
+        eccentricity: 0.0700
+        inclination_deg: 89.896
+        longitude_of_ascending_node_deg: 0
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 235
+
+    - name: TRAPPIST-1 e
+      type: terrestrial
+      parent: TRAPPIST-1
+      color: "#6F8A9C"
+      physical_parameters:
+        mass_kg: 4.132e24
+        mean_radius_km: 5869
+      orbital_parameters:
+        semi_major_axis_km: 4375600
+        eccentricity: 0.085
+        inclination_deg: 89.793
+        longitude_of_ascending_node_deg: 0
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 351
+
+    - name: TRAPPIST-1 f
+      type: terrestrial
+      parent: TRAPPIST-1
+      color: "#7BA7A3"
+      physical_parameters:
+        mass_kg: 6.202e24
+        mean_radius_km: 6660
+      orbital_parameters:
+        semi_major_axis_km: 5758000
+        eccentricity: 0.0104
+        inclination_deg: 89.740
+        longitude_of_ascending_node_deg: 0
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 186
+
+    - name: TRAPPIST-1 g
+      type: terrestrial
+      parent: TRAPPIST-1
+      color: "#8BA0B7"
+      physical_parameters:
+        mass_kg: 7.887e24
+        mean_radius_km: 7197
+      orbital_parameters:
+        semi_major_axis_km: 7006000
+        eccentricity: 0.0024
+        inclination_deg: 89.742
+        longitude_of_ascending_node_deg: 0
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 25
+
+    - name: TRAPPIST-1 h
+      type: terrestrial
+      parent: TRAPPIST-1
+      color: "#6E6A78"
+      physical_parameters:
+        mass_kg: 1.945e24
+        mean_radius_km: 4813
+      orbital_parameters:
+        semi_major_axis_km: 9258000
+        eccentricity: 0.00567
+        inclination_deg: 89.805
+        longitude_of_ascending_node_deg: 0
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 306

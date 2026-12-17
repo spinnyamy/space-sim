@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 import argparse
+import os
 import sys
 import time
 from dataclasses import dataclass
@@ -22,6 +23,8 @@ DAY = 86400.0
 YEAR = 365.25 * DAY
 MAX_INTEGRATION_STEP = DAY / 96.0
 MAX_INTEGRATION_SUBSTEPS = 100
+MAX_WARP_SUBSTEPS = 1000
+MAX_WARP_SPEED = 100.0 * YEAR
 MAX_BODIES = 200
 J2000_JD = 2451545.0
 SECONDS_PER_JULIAN_CENTURY = 36525.0 * DAY
@@ -60,6 +63,10 @@ class Body:
 def parse_color(value: object) -> tuple[float, float, float] | None:
     if value is None:
         return None
+    if isinstance(value, dict):
+        for key in ("map_view_body_hex", "body_hex", "hex", "map_view_body_rgb", "body_rgb", "rgb"):
+            if key in value:
+                return parse_color(value[key])
     if isinstance(value, str) and value.startswith("#") and len(value) == 7:
         try:
             return tuple(int(value[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
@@ -124,6 +131,8 @@ def orbital_state(a_km: float, e: float, inc_deg: float, node_deg: float,
 def load_yaml(path: Path) -> list[Body]:
     with path.open("r", encoding="utf-8") as f:
         data = yaml.safe_load(f)
+    if not isinstance(data, dict):
+        raise ValueError("YAML root must be a mapping")
 
     def appearance(node: dict) -> tuple[Path | None, tuple[float, float, float] | None]:
         texture = node.get("texture")
@@ -134,15 +143,32 @@ def load_yaml(path: Path) -> list[Body]:
             texture_path = (path.parent / texture).resolve()
         return texture_path, parse_color(node.get("color"))
 
-    sun = data["sun"]
-    sun_physics = sun["physical_parameters"]
+    sun = data.get("sun")
+    if sun is None:
+        sun = data.get("kerbol")
+    if sun is None:
+        for key, value in data.items():
+            if isinstance(value, dict) and value.get("is_center"):
+                sun = value
+                break
+    if sun is None:
+        for key, value in data.items():
+            if key not in ("metadata",) and isinstance(value, dict):
+                if "physical_parameters" in value:
+                    sun = value
+                    break
+    if sun is None:
+        raise ValueError("YAML must contain a center body")
+    sun_physics = sun.get("physical_parameters") or {}
     bodies: list[Body] = []
-    sun_mu = sun_physics.get("gravitational_parameter_km3_s2", G * sun_physics["mass_kg"] / 1e9)
+    sun_mu = sun_physics.get("gravitational_parameter_km3_s2")
+    if sun_mu is None:
+        sun_mu = G * float(sun_physics.get("mass_kg", 0.0)) / 1e9
     sun_texture, sun_color = appearance(sun)
     sun_body = Body(
-        "Sun", "star", None,
-        float(sun_physics["mass_kg"]),
-        float(sun_physics["equatorial_radius_km"]) * 1000.0,
+        str(sun.get("name", "Center")), str(sun.get("type", "star")), None,
+        float(sun_physics.get("mass_kg", 0.0)),
+        float(sun_physics.get("equatorial_radius_km", sun_physics.get("mean_radius_km", 100.0))) * 1000.0,
         float(sun_mu) * 1e9,
         sun.get("orbital_parameters", {}),
         vec3(), vec3(),
@@ -152,6 +178,12 @@ def load_yaml(path: Path) -> list[Body]:
 
     def add_node(node: dict, parent: Body) -> None:
         if len(bodies) >= MAX_BODIES:
+            return
+        components = node.get("binary_components")
+        if components is None and node.get("binary"):
+            components = node.get("components")
+        if isinstance(components, list) and len(components) >= 2:
+            add_binary_node(node, components, parent)
             return
         phys = node.get("physical_parameters", {})
         mass = float(phys.get("mass_kg", 0.0) or 0.0)
@@ -177,9 +209,77 @@ def load_yaml(path: Path) -> list[Body]:
         bodies.append(body)
         for moon in node.get("moons", []) or []:
             add_node(moon, body)
+        for moon in node.get("satellites", []) or []:
+            add_node(moon, body)
 
-    for planet in sun.get("planets", []) or []:
+    def add_binary_node(binary: dict, components: list[dict], parent: Body) -> None:
+        if len(bodies) + 2 > MAX_BODIES:
+            return
+        parsed: list[tuple[str, str, float, float, dict, dict, tuple[float, float, float] | None, Path | None]] = []
+        for node in components[:2]:
+            phys = node.get("physical_parameters", {})
+            mass = float(phys.get("mass_kg", 0.0) or 0.0)
+            radius = float(phys.get("equatorial_radius_km", phys.get("mean_radius_km", 100.0)) or 100.0) * 1000.0
+            mu = float(phys.get("gravitational_parameter_km3_s2", 0.0) or 0.0) * 1e9
+            elements = node.get("orbital_parameters", {})
+            kind = str(node.get("type", "star"))
+            texture_path, display_color = appearance(node)
+            parsed.append((
+                str(node.get("name", "Binary component")),
+                kind,
+                mass,
+                radius,
+                elements,
+                phys,
+                display_color,
+                texture_path,
+            ))
+        first, second = parsed[0], parsed[1]
+        total_mass = first[2] + second[2]
+        if total_mass <= 0:
+            total_mass = 1.0
+        elements = binary.get("orbital_parameters", second[4])
+        rel_pos, rel_vel = orbital_state(
+            float(elements.get("semi_major_axis_km", 0.0) or 0.0),
+            float(elements.get("eccentricity", 0.0) or 0.0),
+            float(elements.get("inclination_deg", 0.0) or 0.0),
+            float(elements.get("longitude_of_ascending_node_deg", 0.0) or 0.0),
+            float(elements.get("argument_of_periapsis_deg", 0.0) or 0.0),
+            float(elements.get("mean_anomaly_deg", 0.0) or 0.0),
+            G * total_mass,
+            vec3(), vec3(),
+        )
+        first_fraction = second[2] / total_mass
+        second_fraction = first[2] / total_mass
+        first_pos = parent.pos - rel_pos * first_fraction
+        second_pos = parent.pos + rel_pos * second_fraction
+        first_vel = parent.vel - rel_vel * first_fraction
+        second_vel = parent.vel + rel_vel * second_fraction
+        for component, pos, vel, fraction in (
+            (first, first_pos, first_vel, first_fraction),
+            (second, second_pos, second_vel, second_fraction),
+        ):
+            name, kind, mass, radius, elements, phys, display_color, texture_path = component
+            mu = float(phys.get("gravitational_parameter_km3_s2", 0.0) or 0.0) * 1e9
+            body = Body(
+                name, kind, parent.name, mass, radius, mu or G * mass,
+                elements, pos.copy(), vel.copy(), texture_path, display_color,
+            )
+            bodies.append(body)
+        for moon in binary.get("moons", []) or binary.get("satellites", []) or []:
+            add_node(moon, bodies[-1])
+
+    components = sun.get("binary_components")
+    if components is None and sun.get("binary"):
+        components = sun.get("components")
+    if isinstance(components, list) and len(components) >= 2:
+        add_binary_node(sun, components, sun_body)
+        bodies.remove(sun_body)
+
+    for planet in sun.get("planets", []) or sun.get("bodies", []) or sun.get("binary_systems", []) or []:
         add_node(planet, sun_body)
+    for system in data.get("binary_systems", []) or []:
+        add_node(system, sun_body)
     return bodies[:MAX_BODIES]
 
 
@@ -226,14 +326,32 @@ def rk4_step(bodies: list[Body], dt: float) -> None:
 class Simulation:
     def __init__(self, yaml_path: Path):
         self.bodies = load_yaml(yaml_path)
-        self.sim_time = J2000_JD
+        self.sim_time = self.load_epoch(yaml_path)
         self.speed = DAY
         self.paused = False
         self.step_requested = False
         self.collided: set[str] = set()
         self.past: list[list[tuple[float, np.ndarray]]] = [[] for _ in self.bodies]
         self.last_past_sample = time.monotonic()
-        self.max_speed = 3.0 * DAY
+        self.max_speed = MAX_WARP_SPEED
+        self.warp_target_jd: float | None = None
+        self.warp_started_at = 0.0
+
+    def load_epoch(self, yaml_path: Path) -> float:
+        try:
+            with yaml_path.open("r", encoding="utf-8") as f:
+                data = yaml.safe_load(f)
+            metadata = data.get("metadata", {}) if isinstance(data, dict) else {}
+            epoch = metadata.get("epoch")
+            if epoch is not None:
+                text = str(epoch).lower()
+                if "j2000" in text:
+                    return J2000_JD
+                if "0s" in text or "ksp" in text:
+                    return J2000_JD
+        except (OSError, yaml.YAMLError):
+            pass
+        return J2000_JD
 
     def seconds_to_date(self, seconds: float) -> float:
         return J2000_JD + seconds / DAY
@@ -243,14 +361,34 @@ class Simulation:
             return
         dt = self.speed * dt_real
         if dt > 0:
+            if self.warp_target_jd is not None:
+                remaining = (self.warp_target_jd - self.sim_time) * DAY
+                if remaining <= 0:
+                    self.sim_time = self.warp_target_jd
+                    self.warp_target_jd = None
+                    self.speed = DAY
+                    log(f"Jump complete at {format_jd(self.sim_time)}")
+                    remaining = 0.0
+                elif dt > remaining:
+                    dt = remaining
             substeps = min(
-                MAX_INTEGRATION_SUBSTEPS,
-                max(1, math.ceil(abs(dt) / MAX_INTEGRATION_STEP)),
+                MAX_WARP_SUBSTEPS if self.warp_target_jd is not None else MAX_INTEGRATION_SUBSTEPS,
+                max(
+                    1,
+                    math.ceil(abs(dt) / (
+                        YEAR / 12.0 if self.warp_target_jd is not None else MAX_INTEGRATION_STEP
+                    )),
+                ),
             )
             for _ in range(substeps):
                 rk4_step(self.bodies, dt / substeps)
             self.sim_time += dt / DAY
             self.check_collisions()
+            if self.warp_target_jd is not None and abs(self.warp_target_jd - self.sim_time) <= 1e-9:
+                self.sim_time = self.warp_target_jd
+                self.warp_target_jd = None
+                self.speed = DAY
+                log(f"Jump complete at {format_jd(self.sim_time)}")
         self.step_requested = False
         now = time.monotonic()
         if now - self.last_past_sample > 0.1:
@@ -275,16 +413,25 @@ class Simulation:
             log(f"COLLISION at {format_jd(self.sim_time)}: {', '.join(sorted(hit))}")
 
     def set_speed(self, speed: float) -> None:
+        if self.warp_target_jd is not None:
+            return
         self.speed = min(self.max_speed, max(1.0, float(speed)))
 
     def warp_to_date(self, jd: float) -> None:
-        target_seconds = (jd - J2000_JD) * DAY
-        current_seconds = (self.sim_time - J2000_JD) * DAY
-        delta = target_seconds - current_seconds
-        substeps = min(1000, max(1, int(abs(delta) / (DAY * 365.25))))
-        for _ in range(substeps):
-            rk4_step(self.bodies, delta / substeps)
-        self.sim_time = jd
+        if not math.isfinite(jd):
+            raise ValueError("Jump target must be finite")
+        if jd == self.sim_time:
+            self.speed = DAY
+            self.warp_target_jd = None
+            return
+        self.warp_target_jd = jd
+        self.warp_started_at = time.monotonic()
+        self.paused = False
+        self.speed = self.max_speed
+        log(
+            f"Jumping from {format_jd(self.sim_time)} to {format_jd(jd)} "
+            f"at {self.speed / YEAR:.3g} years/s"
+        )
 
 
 def jd_to_datetime(jd: float) -> datetime:
@@ -673,7 +820,7 @@ class OrbitalRenderer:
                 if event.button == 1:
                     self.dragging = True
                 elif event.button == 4:
-                    self.camera_distance = max(1e8, self.camera_distance * 0.82)
+                    self.camera_distance = max(1e5, self.camera_distance * 0.82)
                 elif event.button == 5:
                     self.camera_distance = min(1e13, self.camera_distance * 1.22)
             elif event.type == pygame.MOUSEBUTTONUP:
@@ -707,7 +854,7 @@ class OrbitalRenderer:
                     elif event.key == pygame.K_F11:
                         pygame.display.toggle_fullscreen()
                     elif event.key == pygame.K_w:
-                        self.camera_distance = max(1e8, self.camera_distance * 0.82)
+                        self.camera_distance = max(1e5, self.camera_distance * 0.82)
                     elif event.key == pygame.K_s:
                         self.camera_distance = min(1e13, self.camera_distance * 1.22)
                     elif event.key == pygame.K_a:
@@ -739,6 +886,7 @@ class OrbitalRenderer:
 
     def run(self) -> None:
         log(f"Started Orbital Simulation with {len(self.sim.bodies)} bodies")
+        performance_checked = time.monotonic()
         while self.running:
             self.handle_events()
             dt = min(0.05, self.clock.tick(60) / 1000.0)
@@ -748,7 +896,101 @@ class OrbitalRenderer:
             self.sim.advance(dt)
             self.draw_scene()
             pygame.display.flip()
+            now = time.monotonic()
+            if now - performance_checked >= 3.0:
+                if fps > 0 and fps < 30:
+                    old_speed = self.sim.speed
+                    if self.sim.warp_target_jd is None:
+                        self.sim.set_speed(old_speed * 0.8)
+                    if self.sim.speed < old_speed:
+                        log(
+                            f"DEBUG: Low render FPS ({fps:.1f}); reduced time warp "
+                            f"from {old_speed:.3g} to {self.sim.speed:.3g} seconds/s"
+                        )
+                performance_checked = now
         pygame.quit()
+
+
+def display_available() -> bool:
+    if os.environ.get("SDL_VIDEODRIVER") == "dummy":
+        return False
+    if sys.platform.startswith("linux"):
+        return bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+    return True
+
+
+def choose_yaml(folder: Path) -> Path:
+    candidates = sorted(folder.glob("*.yaml"), key=lambda p: p.stem.lower()) if folder.exists() else []
+    if not candidates:
+        raise FileNotFoundError(f"No YAML files found in {folder}")
+
+    pygame.init()
+    pygame.display.set_caption("Orbital Simulation - Select System")
+    screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
+    font = pygame.font.SysFont("DejaVu Sans", 22)
+    title_font = pygame.font.SysFont("DejaVu Sans", 34, bold=True)
+    clock = pygame.time.Clock()
+    selected = 0
+
+    def readable_name(path: Path) -> str:
+        name = path.stem.replace("_", " ").replace("-", " ")
+        return " ".join(part.capitalize() for part in name.split())
+
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                return candidates[selected]
+            if event.type == pygame.KEYDOWN:
+                if event.key in (pygame.K_ESCAPE, pygame.K_q):
+                    pygame.quit()
+                    return candidates[selected]
+                if event.key == pygame.K_UP:
+                    selected = (selected - 1) % len(candidates)
+                elif event.key == pygame.K_DOWN:
+                    selected = (selected + 1) % len(candidates)
+                elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                    pygame.quit()
+                    return candidates[selected]
+
+        screen.fill((8, 10, 22))
+        screen.blit(title_font.render("Select Orbital System", True, (255, 255, 255)), (40, 35))
+        screen.blit(font.render("Use UP/DOWN and press ENTER", True, (180, 190, 210)), (40, 82))
+        y = 140
+        for i, path in enumerate(candidates):
+            color = (255, 220, 100) if i == selected else (220, 225, 235)
+            prefix = "> " if i == selected else "  "
+            screen.blit(font.render(prefix + readable_name(path), True, color), (55, y))
+            y += 42
+        pygame.display.flip()
+        clock.tick(30)
+
+
+def run_console(sim: Simulation, seconds: float) -> int:
+    log(f"DEBUG: No display detected; running console mode with {len(sim.bodies)} bodies")
+    print("Orbital Simulation console mode")
+    print(f"Bodies: {len(sim.bodies)}")
+    for body in sim.bodies:
+        print(f"{body.name}: pos_m={body.pos.tolist()} vel_m_s={body.vel.tolist()}")
+
+    start = time.monotonic()
+    last_report = start
+    while seconds <= 0 or time.monotonic() - start < seconds:
+        now = time.monotonic()
+        sim.advance(min(0.05, now - last_report))
+        if now - last_report >= 1.0:
+            print(
+                f"Time: {format_jd(sim.sim_time)} "
+                f"bodies={len(sim.bodies)} "
+                f"speed={sim.speed / DAY:.3g} days/s"
+            )
+            log(
+                f"DEBUG: Console state jd={sim.sim_time:.6f} "
+                f"bodies={len(sim.bodies)} speed={sim.speed:.3g}"
+            )
+            last_report = now
+        time.sleep(0.01)
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -760,22 +1002,65 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="YAML configuration file (textures are resolved relative to this file)",
     )
+    parser.add_argument(
+        "--headless-seconds",
+        type=float,
+        default=None,
+        help="Run console mode for this many seconds when no display is available",
+    )
     args = parser.parse_args(argv)
     if args.config is not None:
         yaml_path = args.config.expanduser().resolve()
     else:
         app_dir = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else root
-        yaml_path = app_dir / "solar_system_orbital_parameters.yaml"
+        bundled_dir = getattr(sys, "_MEIPASS", None)
+        if getattr(sys, "frozen", False) and bundled_dir:
+            yaml_folder = Path(bundled_dir) / "orbital-data-yaml"
+        else:
+            yaml_folder = root / "orbital-data-yaml"
+        if display_available() and yaml_folder.exists():
+            try:
+                yaml_path = choose_yaml(yaml_folder)
+            except (OSError, pygame.error) as exc:
+                log(f"Could not open YAML menu: {exc}")
+                yaml_path = yaml_folder / "solar_system_orbital_parameters.yaml"
+        else:
+            yaml_path = yaml_folder / "solar_system_orbital_parameters.yaml"
+            if not yaml_path.exists():
+                yaml_path = app_dir / "solar_system_orbital_parameters.yaml"
         bundled_dir = getattr(sys, "_MEIPASS", None)
         if not yaml_path.exists() and bundled_dir:
             yaml_path = Path(bundled_dir) / "solar_system_orbital_parameters.yaml"
     if not yaml_path.exists():
         log(f"Missing YAML configuration: {yaml_path}")
         return 2
-    sim = Simulation(yaml_path)
-    renderer = OrbitalRenderer(sim)
-    renderer.run()
-    log("Orbital Simulation closed")
+    try:
+        sim = Simulation(yaml_path)
+    except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError) as exc:
+        log(f"Failed to load YAML {yaml_path}: {exc}")
+        print(f"Failed to load YAML {yaml_path}: {exc}", file=sys.stderr)
+        return 2
+    log(f"Loaded YAML system {yaml_path} with {len(sim.bodies)} bodies")
+    if not display_available():
+        seconds = args.headless_seconds
+        if seconds is None:
+            env_seconds = os.environ.get("SPACE_SIM_HEADLESS_SECONDS")
+            try:
+                seconds = float(env_seconds) if env_seconds is not None else 10.0
+            except ValueError:
+                seconds = 10.0
+        return run_console(sim, seconds)
+    try:
+        renderer = OrbitalRenderer(sim)
+        renderer.run()
+        log("Orbital Simulation closed")
+    except (pygame.error, ValueError, RuntimeError) as exc:
+        log(f"DEBUG: Renderer failed, falling back to console: {exc}")
+        print(f"Renderer failed, using console: {exc}", file=sys.stderr)
+        seconds = args.headless_seconds
+        if seconds is None:
+            seconds = 10.0
+        return run_console(sim, seconds)
     return 0
 
 

@@ -29,6 +29,9 @@ The simulation uses `solar_system_orbital_parameters.yaml` by default. Choose an
 .venv/bin/python main.py --config /path/to/your-system.yaml
 ```
 
+Without `--config`, the graphical application opens a menu listing YAML files
+in `orbital-data-yaml/`. The folder also contains an example TRAPPIST-1 system.
+
 ## Build
 
 ### Linux
@@ -65,7 +68,7 @@ The output is `dist\orbital-sim.exe`. The packaged app includes the default YAML
 | `F` | Enter a destination date |
 | `F11` | Toggle fullscreen |
 | Mouse drag | Orbit the camera |
-| Mouse wheel or `W` / `S` | Zoom |
+| Mouse wheel or `W` / `S` | Zoom (minimum 100 km from a tracked body's surface) |
 | `A` / `D` | Rotate |
 | `Q` / `Esc` | Quit |
 
@@ -83,6 +86,11 @@ sun:
 ```
 
 Colors also accept three RGB channels, either normalized (`[1.0, 0.8, 0.2]`) or in the 0–255 range. When a texture is unavailable, the configured color is used; otherwise the simulation uses a color based on the body's type.
+
+A binary system can be represented with `binary: true` and a
+`binary_components`/`components` pair. Each component uses the standard
+`physical_parameters` and `orbital_parameters` fields. The pair's
+`orbital_parameters` define the relative separation and orientation.
 
 ## Releases
 

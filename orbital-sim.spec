@@ -5,7 +5,7 @@ a = Analysis(
     ['main.py'],
     pathex=[],
     binaries=[],
-    datas=[('solar_system_orbital_parameters.yaml', '.')],
+    datas=[('orbital-data-yaml', 'orbital-data-yaml')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

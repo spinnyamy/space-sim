@@ -1,0 +1,934 @@
+# ============================================================================
+# Kerbol System Orbital & Physical Parameters (Kerbol-Centered Hierarchy)
+# Extracted from 'kerbol and planets.zip' (17 celestial bodies)
+# Follows the schema of 'solar_system_orbital_parameters.yaml'
+# Includes approximate Kerbal Space Program Map View / Tracking Station colors
+# ============================================================================
+
+metadata:
+  title: Kerbol System Orbital Parameters (Kerbol-Centered)
+  game_source: Kerbal Space Program (stock system)
+  center_body: Kerbol
+  total_bodies: 17
+  planets_count: 5
+  dwarf_planets_count: 2
+  heliocentric_bodies_count: 7
+  moons_count: 9
+  epoch: 0s UT (Kerbal Space Program initial state)
+  coordinate_frames:
+    planets_and_dwarf_planets: Kerbol-centric reference plane (Kerbin's orbital plane)
+    moons: Parent-centric equatorial plane (zero axial tilt in stock KSP)
+  units:
+    distance: km (and Kerbin AU, where 1 Kerbin AU = 13,599,840.256 km)
+    angles: degrees (plus mean_anomaly_rad in radians at 0s UT from source infoboxes)
+    period_seconds: seconds (s)
+    period_days: KSP days (1 Kerbin solar day = 6 hours = 21,600 s); orbital_period_sidereal_earth_days uses 86,400 s
+    speed: km/s
+    mass: kg
+    radius: km
+    density: "g/cm^3 (note: KSP stock bodies have much higher densities than real celestial bodies)"
+    gravitational_parameter: km^3/s^2
+  color_information_note: map_view_orbit_hex/rgb are approximate orbit line colors in KSP Map View / Tracking Station (null for Kerbol, which has no orbit line); map_view_body_hex/rgb are approximate dominant sphere colors. Values are visual approximations rather than raw extracted Unity OrbitDriver.orbitColor floats.
+  data_sources:
+    - Extracted KSP Wiki infobox screenshots from 'kerbol and planets.zip' (17 PNG files)
+    - Standardized unit conversions (m -> km, rad -> deg, s -> KSP days and Earth days, kg/m^3 -> g/cm^3, m^3/s^2 -> km^3/s^2)
+    - Approximate KSP Map View / Tracking Station color palette
+kerbol:
+  name: Kerbol
+  source_file: kerbol and planets/kerbol.png
+  type: star
+  is_center: true
+  color:
+    color_name: golden yellow
+    map_view_orbit_hex: null
+    map_view_orbit_rgb: null
+    map_view_body_hex: "#FFD84A"
+    map_view_body_rgb: [255, 216, 74]
+    note: No orbit line in map view (central star); bright yellow-white core with warm golden corona
+  physical_parameters:
+    mass_kg: 1.7565459e+28
+    mean_radius_km: 261600
+    equatorial_radius_km: 261600
+    polar_radius_km: 261600
+    flattening: 0
+    equatorial_circumference_km: 1643681.276
+    surface_area_km2: 8.5997404e+11
+    mean_density_g_cm3: 0.23423818
+    surface_gravity_m_s2: 17.1
+    surface_gravity_g: 1.747
+    escape_velocity_km_s: 94.67201
+    sidereal_rotation_period_s: 432000
+    sidereal_rotation_period_days: 20
+    sidereal_rotational_velocity_m_s: 3804.8
+    axial_tilt_deg: 0
+    synchronous_orbit_km: 1508045.29
+    sphere_of_influence_km: null
+    sphere_of_influence_note: infinite
+    gravitational_parameter_km3_s2: 1172332800
+    atmosphere_present: true
+    atmospheric_pressure_kpa: 16
+    atmospheric_height_km: 600
+    oxygen_present: false
+    temperature_min_k: 4014.95
+    temperature_max_k: 9621.2
+  orbital_parameters:
+    reference_center: Kerbol (Origin)
+    semi_major_axis_km: 0
+    semi_major_axis_au: 0
+    eccentricity: 0
+    inclination_deg: 0
+    longitude_of_ascending_node_deg: 0
+    argument_of_periapsis_deg: 0
+    mean_anomaly_deg: 0
+    mean_anomaly_rad: 0
+    orbital_period_sidereal_s: 0
+    orbital_period_sidereal_days: 0
+    average_orbital_speed_km_s: 0
+  planets:
+    - name: Moho
+      source_file: kerbol and planets/moho.png
+      type: planet
+      parent: Kerbol
+      color:
+        color_name: dusty brown
+        map_view_orbit_hex: "#8C6755"
+        map_view_orbit_rgb: [140, 103, 85]
+        map_view_body_hex: "#7B6251"
+        map_view_body_rgb: [123, 98, 81]
+        note: Muted reddish-brown orbit line in map view; dark tan/chocolate rocky sphere
+      physical_parameters:
+        mass_kg: 2.5263314e+21
+        mean_radius_km: 250
+        equatorial_radius_km: 250
+        polar_radius_km: 250
+        flattening: 0
+        equatorial_circumference_km: 1570.796
+        surface_area_km2: 785398.16
+        mean_density_g_cm3: 38.5995
+        surface_gravity_m_s2: 2.7
+        surface_gravity_g: 0.275
+        escape_velocity_km_s: 1.16141
+        sidereal_rotation_period_s: 1210000
+        sidereal_rotation_period_days: 56.018519
+        solar_day_s: 2665723.4
+        sidereal_rotational_velocity_m_s: 1.2982
+        axial_tilt_deg: 0
+        synchronous_orbit_km: null
+        synchronous_orbit_note: Outside sphere of influence
+        sphere_of_influence_km: 9646.663
+        gravitational_parameter_km3_s2: 168.60938
+      orbital_parameters:
+        epoch: 0s UT
+        reference_plane: Kerbol reference plane (Kerbin orbit)
+        semi_major_axis_km: 5263138.304
+        semi_major_axis_au: 0.387
+        periapsis_km: 4210510.628
+        apoapsis_km: 6315765.981
+        eccentricity: 0.2
+        inclination_deg: 7
+        longitude_of_ascending_node_deg: 70
+        argument_of_periapsis_deg: 15
+        mean_anomaly_deg: 179.9087
+        mean_anomaly_rad: 3.14
+        orbital_period_sidereal_s: 2215754
+        orbital_period_sidereal_days: 102.5812
+        orbital_period_sidereal_earth_days: 25.6453
+        orbital_period_synodic_s: 2918346.4
+        orbital_speed_min_km_s: 12.186
+        orbital_speed_max_km_s: 18.279
+        average_orbital_speed_km_s: 14.925
+        retrograde: false
+      moons: []
+    - name: Eve
+      source_file: kerbol and planets/eve.png
+      type: planet
+      parent: Kerbol
+      color:
+        color_name: vivid purple
+        map_view_orbit_hex: "#8A4FBF"
+        map_view_orbit_rgb: [138, 79, 191]
+        map_view_body_hex: "#6D459E"
+        map_view_body_rgb: [109, 69, 158]
+        note: Bright violet/purple orbit line and purple cloud-veiled sphere in map view
+      physical_parameters:
+        mass_kg: 1.2243980e+23
+        mean_radius_km: 700
+        equatorial_radius_km: 700
+        polar_radius_km: 700
+        flattening: 0
+        equatorial_circumference_km: 4398.23
+        surface_area_km2: 6157521.6
+        mean_density_g_cm3: 85.219677
+        surface_gravity_m_s2: 16.7
+        surface_gravity_g: 1.701
+        escape_velocity_km_s: 4.83196
+        sidereal_rotation_period_s: 80500
+        sidereal_rotation_period_days: 3.726852
+        solar_day_s: 81661.857
+        sidereal_rotational_velocity_m_s: 54.636
+        axial_tilt_deg: 0
+        synchronous_orbit_km: 10328.47
+        sphere_of_influence_km: 85109.365
+        gravitational_parameter_km3_s2: 8171.7302
+        atmosphere_present: true
+      orbital_parameters:
+        epoch: 0s UT
+        reference_plane: Kerbol reference plane (Kerbin orbit)
+        semi_major_axis_km: 9832684.544
+        semi_major_axis_au: 0.723
+        periapsis_km: 9734357.701
+        apoapsis_km: 9931011.387
+        eccentricity: 0.01
+        inclination_deg: 2.1
+        longitude_of_ascending_node_deg: 15
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 179.9087
+        mean_anomaly_rad: 3.14
+        orbital_period_sidereal_s: 5657995
+        orbital_period_sidereal_days: 261.9442
+        orbital_period_sidereal_earth_days: 65.4861
+        orbital_period_synodic_s: 14687035.5
+        orbital_speed_min_km_s: 10.811
+        orbital_speed_max_km_s: 11.029
+        average_orbital_speed_km_s: 10.919
+        retrograde: false
+      moons:
+        - name: Gilly
+          source_file: kerbol and planets/gilly.png
+          type: moon
+          parent: Eve
+          color:
+            color_name: dusty greyish-brown
+            map_view_orbit_hex: "#A39282"
+            map_view_orbit_rgb: [163, 146, 130]
+            map_view_body_hex: "#8A7A6B"
+            map_view_body_rgb: [138, 122, 107]
+            note: Warm taupe/grey-brown orbit line and irregular brownish asteroid-like body
+          physical_parameters:
+            mass_kg: 1.2420363e+17
+            mean_radius_km: 13
+            equatorial_radius_km: 13
+            polar_radius_km: 13
+            flattening: 0
+            equatorial_circumference_km: 81.681
+            surface_area_km2: 2123.7166
+            mean_density_g_cm3: 13.496328
+            surface_gravity_m_s2: 0.049
+            surface_gravity_g: 0.005
+            escape_velocity_km_s: 0.03571
+            sidereal_rotation_period_s: 28255
+            sidereal_rotation_period_days: 1.308102
+            sidereal_rotational_velocity_m_s: 2.8909
+            axial_tilt_deg: 0
+            synchronous_orbit_km: 42.14
+            sphere_of_influence_km: 126.12327
+            gravitational_parameter_km3_s2: 0.0082894498
+            atmosphere_present: false
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Eve equatorial plane
+            semi_major_axis_km: 31500
+            semi_major_axis_au: 0.0023162
+            periapsis_km: 14175
+            apoapsis_km: 48825
+            eccentricity: 0.55
+            inclination_deg: 12
+            longitude_of_ascending_node_deg: 80
+            argument_of_periapsis_deg: 10
+            mean_anomaly_deg: 51.5662
+            mean_anomaly_rad: 0.9
+            orbital_period_sidereal_s: 388587
+            orbital_period_sidereal_days: 17.9901
+            orbital_period_sidereal_earth_days: 4.4975
+            orbital_period_synodic_s: 417243.4
+            longest_time_eclipsed_s: 5102
+            orbital_speed_min_km_s: 0.274
+            orbital_speed_max_km_s: 0.945
+            average_orbital_speed_km_s: 0.509
+            retrograde: false
+    - name: Kerbin
+      source_file: kerbol and planets/kerbin.png
+      type: planet
+      parent: Kerbol
+      color:
+        color_name: sky blue
+        map_view_orbit_hex: "#4A90D9"
+        map_view_orbit_rgb: [74, 144, 217]
+        map_view_body_hex: "#3D6FA3"
+        map_view_body_rgb: [61, 111, 163]
+        note: Blue/cyan-blue orbit line in map view; blue oceans with green/tan continents and polar ice caps
+      physical_parameters:
+        mass_kg: 5.2915158e+22
+        mean_radius_km: 600
+        equatorial_radius_km: 600
+        polar_radius_km: 600
+        flattening: 0
+        equatorial_circumference_km: 3769.911
+        surface_area_km2: 4523893.4
+        mean_density_g_cm3: 58.48409
+        surface_gravity_m_s2: 9.81
+        surface_gravity_g: 1
+        escape_velocity_km_s: 3.43103
+        sidereal_rotation_period_s: 21549.425
+        sidereal_rotation_period_days: 0.997659
+        solar_day_s: 21600
+        sidereal_rotational_velocity_m_s: 174.94
+        axial_tilt_deg: 0
+        synchronous_orbit_km: 2863.33
+        sphere_of_influence_km: 84159.286
+        gravitational_parameter_km3_s2: 3531.6
+        atmosphere_present: true
+      orbital_parameters:
+        epoch: 0s UT
+        reference_plane: Kerbol reference plane (Kerbin orbit)
+        semi_major_axis_km: 13599840.256
+        semi_major_axis_au: 1
+        periapsis_km: 13599840.256
+        apoapsis_km: 13599840.256
+        eccentricity: 0
+        inclination_deg: 0
+        longitude_of_ascending_node_deg: 0
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 179.9087
+        mean_anomaly_rad: 3.14
+        orbital_period_sidereal_s: 9203545
+        orbital_period_sidereal_days: 426.09
+        orbital_period_sidereal_earth_days: 106.5225
+        orbital_period_synodic_s: null
+        average_orbital_speed_km_s: 9.285
+        retrograde: false
+      moons:
+        - name: Mun
+          source_file: kerbol and planets/mun.png
+          type: moon
+          parent: Kerbin
+          color:
+            color_name: light silver-grey
+            map_view_orbit_hex: "#A0A0A0"
+            map_view_orbit_rgb: [160, 160, 160]
+            map_view_body_hex: "#888888"
+            map_view_body_rgb: [136, 136, 136]
+            note: Silver-grey orbit line and cratered medium-grey sphere
+          physical_parameters:
+            mass_kg: 9.7599066e+20
+            mean_radius_km: 200
+            equatorial_radius_km: 200
+            polar_radius_km: 200
+            flattening: 0
+            equatorial_circumference_km: 1256.637
+            surface_area_km2: 502654.82
+            mean_density_g_cm3: 29.125076
+            surface_gravity_m_s2: 1.63
+            surface_gravity_g: 0.166
+            escape_velocity_km_s: 0.80708
+            sidereal_rotation_period_s: 138984.38
+            sidereal_rotation_period_days: 6.434462
+            sidereal_rotational_velocity_m_s: 9.0416
+            axial_tilt_deg: 0
+            synchronous_orbit_km: null
+            synchronous_orbit_note: Outside sphere of influence
+            sphere_of_influence_km: 2429.5591
+            gravitational_parameter_km3_s2: 65.138398
+            atmosphere_present: false
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Kerbin equatorial plane
+            semi_major_axis_km: 12000
+            semi_major_axis_au: 0.00088236
+            periapsis_km: 12000
+            apoapsis_km: 12000
+            eccentricity: 0
+            inclination_deg: 0
+            longitude_of_ascending_node_deg: 0
+            argument_of_periapsis_deg: 0
+            mean_anomaly_deg: 97.4028
+            mean_anomaly_rad: 1.7
+            orbital_period_sidereal_s: 138984
+            orbital_period_sidereal_days: 6.4344
+            orbital_period_sidereal_earth_days: 1.6086
+            orbital_period_synodic_s: 141115.4
+            longest_time_eclipsed_s: 2213
+            average_orbital_speed_km_s: 0.543
+            retrograde: false
+        - name: Minmus
+          source_file: kerbol and planets/minmus.png
+          type: moon
+          parent: Kerbin
+          color:
+            color_name: pale mint green
+            map_view_orbit_hex: "#7BC4A8"
+            map_view_orbit_rgb: [123, 196, 168]
+            map_view_body_hex: "#76B89E"
+            map_view_body_rgb: [118, 184, 158]
+            note: Soft aquamarine/mint-green orbit line and pale mint icy sphere
+          physical_parameters:
+            mass_kg: 2.6457580e+19
+            mean_radius_km: 60
+            equatorial_radius_km: 60
+            polar_radius_km: 60
+            flattening: 0
+            equatorial_circumference_km: 376.991
+            surface_area_km2: 45238.934
+            mean_density_g_cm3: 29.242046
+            surface_gravity_m_s2: 0.491
+            surface_gravity_g: 0.05
+            escape_velocity_km_s: 0.24261
+            sidereal_rotation_period_s: 40400
+            sidereal_rotation_period_days: 1.87037
+            sidereal_rotational_velocity_m_s: 9.3315
+            axial_tilt_deg: 0
+            synchronous_orbit_km: 357.94
+            sphere_of_influence_km: 2247.4284
+            gravitational_parameter_km3_s2: 1.7658
+            atmosphere_present: false
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Kerbin equatorial plane
+            semi_major_axis_km: 47000
+            semi_major_axis_au: 0.00345592
+            periapsis_km: 47000
+            apoapsis_km: 47000
+            eccentricity: 0
+            inclination_deg: 6
+            longitude_of_ascending_node_deg: 78
+            argument_of_periapsis_deg: 38
+            mean_anomaly_deg: 51.5662
+            mean_anomaly_rad: 0.9
+            orbital_period_sidereal_s: 1077311
+            orbital_period_sidereal_days: 49.8755
+            orbital_period_sidereal_earth_days: 12.4689
+            orbital_period_synodic_s: 1220131.7
+            longest_time_eclipsed_s: 4378
+            average_orbital_speed_km_s: 0.274
+            retrograde: false
+    - name: Duna
+      source_file: kerbol and planets/duna.png
+      type: planet
+      parent: Kerbol
+      color:
+        color_name: rust orange-red
+        map_view_orbit_hex: "#C4552E"
+        map_view_orbit_rgb: [196, 85, 46]
+        map_view_body_hex: "#B85535"
+        map_view_body_rgb: [184, 85, 53]
+        note: Terracotta/rust-orange orbit line and red-orange desert sphere with white polar caps
+      physical_parameters:
+        mass_kg: 4.5154270e+21
+        mean_radius_km: 320
+        equatorial_radius_km: 320
+        polar_radius_km: 320
+        flattening: 0
+        equatorial_circumference_km: 2010.619
+        surface_area_km2: 1286796.4
+        mean_density_g_cm3: 32.897302
+        surface_gravity_m_s2: 2.94
+        surface_gravity_g: 0.3
+        escape_velocity_km_s: 1.37241
+        sidereal_rotation_period_s: 65517.859
+        sidereal_rotation_period_days: 3.033234
+        solar_day_s: 65766.707
+        sidereal_rotational_velocity_m_s: 30.688
+        axial_tilt_deg: 0
+        synchronous_orbit_km: 2880
+        sphere_of_influence_km: 47921.949
+        gravitational_parameter_km3_s2: 301.36321
+        atmosphere_present: true
+      orbital_parameters:
+        epoch: 0s UT
+        reference_plane: Kerbol reference plane (Kerbin orbit)
+        semi_major_axis_km: 20726155.264
+        semi_major_axis_au: 1.524
+        periapsis_km: 19669121.365
+        apoapsis_km: 21783189.163
+        eccentricity: 0.051
+        inclination_deg: 0.06
+        longitude_of_ascending_node_deg: 135.5
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 179.9087
+        mean_anomaly_rad: 3.14
+        orbital_period_sidereal_s: 17315400
+        orbital_period_sidereal_days: 801.6389
+        orbital_period_sidereal_earth_days: 200.4097
+        orbital_period_synodic_s: 19645697.3
+        orbital_speed_min_km_s: 7.147
+        orbital_speed_max_km_s: 7.915
+        average_orbital_speed_km_s: 7.521
+        retrograde: false
+      moons:
+        - name: Ike
+          source_file: kerbol and planets/ike.png
+          type: moon
+          parent: Duna
+          color:
+            color_name: medium-dark grey
+            map_view_orbit_hex: "#787878"
+            map_view_orbit_rgb: [120, 120, 120]
+            map_view_body_hex: "#6E6F72"
+            map_view_body_rgb: [110, 111, 114]
+            note: Dark neutral grey orbit line and rocky grey sphere
+          physical_parameters:
+            mass_kg: 2.7821615e+20
+            mean_radius_km: 130
+            equatorial_radius_km: 130
+            polar_radius_km: 130
+            flattening: 0
+            equatorial_circumference_km: 816.814
+            surface_area_km2: 212371.66
+            mean_density_g_cm3: 30.231777
+            surface_gravity_m_s2: 1.1
+            surface_gravity_g: 0.112
+            escape_velocity_km_s: 0.53448
+            sidereal_rotation_period_s: 65517.862
+            sidereal_rotation_period_days: 3.033234
+            sidereal_rotational_velocity_m_s: 12.467
+            axial_tilt_deg: 0
+            synchronous_orbit_km: null
+            synchronous_orbit_note: Outside sphere of influence
+            sphere_of_influence_km: 1049.5989
+            gravitational_parameter_km3_s2: 18.568369
+            atmosphere_present: false
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Duna equatorial plane
+            semi_major_axis_km: 3200
+            semi_major_axis_au: 0.0002353
+            periapsis_km: 3104
+            apoapsis_km: 3296
+            eccentricity: 0.03
+            inclination_deg: 0.2
+            longitude_of_ascending_node_deg: 0
+            argument_of_periapsis_deg: 0
+            mean_anomaly_deg: 97.4028
+            mean_anomaly_rad: 1.7
+            orbital_period_sidereal_s: 65518
+            orbital_period_sidereal_days: 3.0332
+            orbital_period_sidereal_earth_days: 0.7583
+            orbital_period_synodic_s: 65766.7
+            longest_time_eclipsed_s: 2153
+            orbital_speed_min_km_s: 0.298
+            orbital_speed_max_km_s: 0.316
+            average_orbital_speed_km_s: 0.307
+            retrograde: false
+    - name: Dres
+      source_file: kerbol and planets/dres.png
+      type: dwarf_planet
+      parent: Kerbol
+      color:
+        color_name: neutral grey
+        map_view_orbit_hex: "#8E8E8E"
+        map_view_orbit_rgb: [142, 142, 142]
+        map_view_body_hex: "#7D7B78"
+        map_view_body_rgb: [125, 123, 120]
+        note: Plain medium-grey orbit line and dusty pale-grey cratered sphere
+      physical_parameters:
+        mass_kg: 3.2190937e+20
+        mean_radius_km: 138
+        equatorial_radius_km: 138
+        polar_radius_km: 138
+        flattening: 0
+        equatorial_circumference_km: 867.08
+        surface_area_km2: 239313.96
+        mean_density_g_cm3: 29.242045
+        surface_gravity_m_s2: 1.13
+        surface_gravity_g: 0.115
+        escape_velocity_km_s: 0.558
+        sidereal_rotation_period_s: 34800
+        sidereal_rotation_period_days: 1.611111
+        solar_day_s: 34825.305
+        sidereal_rotational_velocity_m_s: 24.916
+        axial_tilt_deg: 0
+        synchronous_orbit_km: 732.24
+        sphere_of_influence_km: 32832.84
+        gravitational_parameter_km3_s2: 21.484489
+        atmosphere_present: false
+      orbital_parameters:
+        epoch: 0s UT
+        reference_plane: Kerbol reference plane (Kerbin orbit)
+        semi_major_axis_km: 40839348.203
+        semi_major_axis_au: 3.002929
+        periapsis_km: 34917642.714
+        apoapsis_km: 46761053.692
+        eccentricity: 0.145
+        inclination_deg: 5
+        longitude_of_ascending_node_deg: 280
+        argument_of_periapsis_deg: 90
+        mean_anomaly_deg: 179.9087
+        mean_anomaly_rad: 3.14
+        orbital_period_sidereal_s: 47893063
+        orbital_period_sidereal_days: 2217.2714
+        orbital_period_sidereal_earth_days: 554.3179
+        orbital_period_synodic_s: 11392903.3
+        orbital_speed_min_km_s: 4.63
+        orbital_speed_max_km_s: 6.2
+        average_orbital_speed_km_s: 5.358
+        retrograde: false
+      moons: []
+    - name: Jool
+      source_file: kerbol and planets/jool.png
+      type: planet
+      parent: Kerbol
+      color:
+        color_name: bright lime green
+        map_view_orbit_hex: "#4CB347"
+        map_view_orbit_rgb: [76, 179, 71]
+        map_view_body_hex: "#549E42"
+        map_view_body_rgb: [84, 158, 66]
+        note: Vivid green orbit line and green banded gas-giant sphere
+      physical_parameters:
+        mass_kg: 4.2332127e+24
+        mean_radius_km: 6000
+        equatorial_radius_km: 6000
+        polar_radius_km: 6000
+        flattening: 0
+        equatorial_circumference_km: 37699.112
+        surface_area_km2: 452389340
+        mean_density_g_cm3: 4.6787273
+        surface_gravity_m_s2: 7.85
+        surface_gravity_g: 0.8
+        escape_velocity_km_s: 9.70443
+        sidereal_rotation_period_s: 36000
+        sidereal_rotation_period_days: 1.666667
+        solar_day_s: 36012.387
+        sidereal_rotational_velocity_m_s: 1047.2
+        axial_tilt_deg: 0
+        synchronous_orbit_km: 15010.46
+        sphere_of_influence_km: 2455985.2
+        gravitational_parameter_km3_s2: 282528
+        atmosphere_present: true
+      orbital_parameters:
+        epoch: 0s UT
+        reference_plane: Kerbol reference plane (Kerbin orbit)
+        semi_major_axis_km: 68773560.32
+        semi_major_axis_au: 5.056939
+        periapsis_km: 65334882.253
+        apoapsis_km: 72212238.387
+        eccentricity: 0.05
+        inclination_deg: 1.304
+        longitude_of_ascending_node_deg: 52
+        argument_of_periapsis_deg: 0
+        mean_anomaly_deg: 5.7296
+        mean_anomaly_rad: 0.1
+        orbital_period_sidereal_s: 104661432
+        orbital_period_sidereal_days: 4845.4367
+        orbital_period_sidereal_earth_days: 1211.3592
+        orbital_period_synodic_s: 10090901.7
+        orbital_speed_min_km_s: 3.927
+        orbital_speed_max_km_s: 4.341
+        average_orbital_speed_km_s: 4.129
+        retrograde: false
+      moons:
+        - name: Laythe
+          source_file: kerbol and planets/laythe.png
+          type: moon
+          parent: Jool
+          color:
+            color_name: ocean blue
+            map_view_orbit_hex: "#4982C4"
+            map_view_orbit_rgb: [73, 130, 196]
+            map_view_body_hex: "#3E6FA3"
+            map_view_body_rgb: [62, 111, 163]
+            note: Medium cobalt-blue orbit line; deep blue ocean sphere with sandy tan islands
+          physical_parameters:
+            mass_kg: 2.9397311e+22
+            mean_radius_km: 500
+            equatorial_radius_km: 500
+            polar_radius_km: 500
+            flattening: 0
+            equatorial_circumference_km: 3141.593
+            surface_area_km2: 3141592.7
+            mean_density_g_cm3: 56.144728
+            surface_gravity_m_s2: 7.85
+            surface_gravity_g: 0.8
+            escape_velocity_km_s: 2.80143
+            sidereal_rotation_period_s: 52980.879
+            sidereal_rotation_period_days: 2.452818
+            sidereal_rotational_velocity_m_s: 59.297
+            axial_tilt_deg: 0
+            synchronous_orbit_km: null
+            synchronous_orbit_note: Outside sphere of influence
+            sphere_of_influence_km: 3723.6458
+            gravitational_parameter_km3_s2: 1962
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Jool equatorial plane
+            semi_major_axis_km: 27184
+            semi_major_axis_au: 0.00199885
+            periapsis_km: 27184
+            apoapsis_km: 27184
+            eccentricity: 0
+            inclination_deg: 0
+            longitude_of_ascending_node_deg: 0
+            argument_of_periapsis_deg: 0
+            mean_anomaly_deg: 179.9087
+            mean_anomaly_rad: 3.14
+            orbital_period_sidereal_s: 52981
+            orbital_period_sidereal_days: 2.4528
+            orbital_period_sidereal_earth_days: 0.6132
+            orbital_period_synodic_s: 53007.7
+            longest_time_eclipsed_s: 3754
+            average_orbital_speed_km_s: 3.224
+            retrograde: false
+        - name: Vall
+          source_file: kerbol and planets/vall.png
+          type: moon
+          parent: Jool
+          color:
+            color_name: icy pale blue
+            map_view_orbit_hex: "#8CC3D6"
+            map_view_orbit_rgb: [140, 195, 214]
+            map_view_body_hex: "#A4C8D4"
+            map_view_body_rgb: [164, 200, 212]
+            note: Pale cyan-blue orbit line and bright icy blue-white sphere
+          physical_parameters:
+            mass_kg: 3.1087655e+21
+            mean_radius_km: 300
+            equatorial_radius_km: 300
+            polar_radius_km: 300
+            flattening: 0
+            equatorial_circumference_km: 1884.956
+            surface_area_km2: 1130973.4
+            mean_density_g_cm3: 27.487522
+            surface_gravity_m_s2: 2.31
+            surface_gravity_g: 0.235
+            escape_velocity_km_s: 1.1761
+            sidereal_rotation_period_s: 105962.09
+            sidereal_rotation_period_days: 4.905652
+            sidereal_rotational_velocity_m_s: 17.789
+            axial_tilt_deg: 0
+            synchronous_orbit_km: null
+            synchronous_orbit_note: Outside sphere of influence
+            sphere_of_influence_km: 2406.4014
+            gravitational_parameter_km3_s2: 207.4815
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Jool equatorial plane
+            semi_major_axis_km: 43152
+            semi_major_axis_au: 0.00317298
+            periapsis_km: 43152
+            apoapsis_km: 43152
+            eccentricity: 0
+            inclination_deg: 0
+            longitude_of_ascending_node_deg: 0
+            argument_of_periapsis_deg: 0
+            mean_anomaly_deg: 51.5662
+            mean_anomaly_rad: 0.9
+            orbital_period_sidereal_s: 105962
+            orbital_period_sidereal_days: 4.9056
+            orbital_period_sidereal_earth_days: 1.2264
+            orbital_period_synodic_s: 106069.5
+            longest_time_eclipsed_s: 4706
+            average_orbital_speed_km_s: 2.559
+            retrograde: false
+        - name: Tylo
+          source_file: kerbol and planets/tylo.png
+          type: moon
+          parent: Jool
+          color:
+            color_name: pale warm beige
+            map_view_orbit_hex: "#C9BDA7"
+            map_view_orbit_rgb: [201, 189, 167]
+            map_view_body_hex: "#BFB4A0"
+            map_view_body_rgb: [191, 180, 160]
+            note: Warm off-white/tan-grey orbit line and pale cream-grey cratered sphere
+          physical_parameters:
+            mass_kg: 4.2332127e+22
+            mean_radius_km: 600
+            equatorial_radius_km: 600
+            polar_radius_km: 600
+            flattening: 0
+            equatorial_circumference_km: 3769.911
+            surface_area_km2: 4523893.4
+            mean_density_g_cm3: 46.787273
+            surface_gravity_m_s2: 7.85
+            surface_gravity_g: 0.8
+            escape_velocity_km_s: 3.06881
+            sidereal_rotation_period_s: 211926.36
+            sidereal_rotation_period_days: 9.811406
+            sidereal_rotational_velocity_m_s: 17.789
+            axial_tilt_deg: 0
+            synchronous_orbit_km: null
+            synchronous_orbit_note: Outside sphere of influence
+            sphere_of_influence_km: 10856.518
+            gravitational_parameter_km3_s2: 2825.28
+            atmosphere_present: false
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Jool equatorial plane
+            semi_major_axis_km: 68500
+            semi_major_axis_au: 0.00503682
+            periapsis_km: 68500
+            apoapsis_km: 68500
+            eccentricity: 0
+            inclination_deg: 0.025
+            longitude_of_ascending_node_deg: 0
+            argument_of_periapsis_deg: 0
+            mean_anomaly_deg: 179.9087
+            mean_anomaly_rad: 3.14
+            orbital_period_sidereal_s: 211926
+            orbital_period_sidereal_days: 9.8114
+            orbital_period_sidereal_earth_days: 2.4528
+            orbital_period_synodic_s: 212356.4
+            longest_time_eclipsed_s: 5917
+            average_orbital_speed_km_s: 2.031
+            retrograde: false
+        - name: Bop
+          source_file: kerbol and planets/bop.png
+          type: moon
+          parent: Jool
+          color:
+            color_name: dark earthy brown
+            map_view_orbit_hex: "#755A49"
+            map_view_orbit_rgb: [117, 90, 73]
+            map_view_body_hex: "#6B5040"
+            map_view_body_rgb: [107, 80, 64]
+            note: Muted dark brown orbit line and irregular dusty reddish-brown body
+          physical_parameters:
+            mass_kg: 3.7261090e+19
+            mean_radius_km: 65
+            equatorial_radius_km: 65
+            polar_radius_km: 65
+            flattening: 0
+            equatorial_circumference_km: 408.407
+            surface_area_km2: 53092.916
+            mean_density_g_cm3: 32.391188
+            surface_gravity_m_s2: 0.589
+            surface_gravity_g: 0.06
+            escape_velocity_km_s: 0.27662
+            sidereal_rotation_period_s: 544507.43
+            sidereal_rotation_period_days: 25.208677
+            sidereal_rotational_velocity_m_s: 0.75005
+            axial_tilt_deg: 0
+            synchronous_orbit_km: null
+            synchronous_orbit_note: Outside sphere of influence
+            sphere_of_influence_km: 1221.0609
+            gravitational_parameter_km3_s2: 2.4868349
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Jool equatorial plane
+            semi_major_axis_km: 128500
+            semi_major_axis_au: 0.00944864
+            periapsis_km: 98302.5
+            apoapsis_km: 158697.5
+            eccentricity: 0.235
+            inclination_deg: 15
+            longitude_of_ascending_node_deg: 10
+            argument_of_periapsis_deg: 25
+            mean_anomaly_deg: 51.5662
+            mean_anomaly_rad: 0.9
+            orbital_period_sidereal_s: 544507
+            orbital_period_sidereal_days: 25.2087
+            orbital_period_sidereal_earth_days: 6.3022
+            orbital_period_synodic_s: 547355.1
+            longest_time_eclipsed_s: 10286
+            orbital_speed_min_km_s: 1.167
+            orbital_speed_max_km_s: 1.884
+            average_orbital_speed_km_s: 1.483
+            retrograde: false
+        - name: Pol
+          source_file: kerbol and planets/pol.png
+          type: moon
+          parent: Jool
+          color:
+            color_name: pale ochre yellow
+            map_view_orbit_hex: "#ABA05A"
+            map_view_orbit_rgb: [171, 160, 90]
+            map_view_body_hex: "#B5A560"
+            map_view_body_rgb: [181, 165, 96]
+            note: Muted mustard/yellow-tan orbit line and spiky pale-yellowish rocky body
+          physical_parameters:
+            mass_kg: 1.0813507e+19
+            mean_radius_km: 44
+            equatorial_radius_km: 44
+            polar_radius_km: 44
+            flattening: 0
+            equatorial_circumference_km: 276.46
+            surface_area_km2: 24328.494
+            mean_density_g_cm3: 30.305392
+            surface_gravity_m_s2: 0.373
+            surface_gravity_g: 0.038
+            escape_velocity_km_s: 0.18112
+            sidereal_rotation_period_s: 901902.62
+            sidereal_rotation_period_days: 41.754751
+            sidereal_rotational_velocity_m_s: 0.30653
+            axial_tilt_deg: 0
+            synchronous_orbit_km: null
+            synchronous_orbit_note: Outside sphere of influence
+            sphere_of_influence_km: 1042.1389
+            gravitational_parameter_km3_s2: 0.72170208
+            atmosphere_present: false
+          orbital_parameters:
+            epoch: 0s UT
+            reference_plane: Jool equatorial plane
+            semi_major_axis_km: 179890
+            semi_major_axis_au: 0.01322736
+            periapsis_km: 149155.794
+            apoapsis_km: 210624.207
+            eccentricity: 0.171
+            inclination_deg: 4.25
+            longitude_of_ascending_node_deg: 2
+            argument_of_periapsis_deg: 15
+            mean_anomaly_deg: 51.5662
+            mean_anomaly_rad: 0.9
+            orbital_period_sidereal_s: 901903
+            orbital_period_sidereal_days: 41.7548
+            orbital_period_sidereal_earth_days: 10.4387
+            orbital_period_synodic_s: 909742.2
+            longest_time_eclipsed_s: 11381
+            orbital_speed_min_km_s: 1.055
+            orbital_speed_max_km_s: 1.489
+            average_orbital_speed_km_s: 1.253
+            retrograde: false
+    - name: Eeloo
+      source_file: kerbol and planets/eeloo.png
+      type: dwarf_planet
+      parent: Kerbol
+      color:
+        color_name: pale icy grey
+        map_view_orbit_hex: "#C8CCD0"
+        map_view_orbit_rgb: [200, 204, 208]
+        map_view_body_hex: "#C8C4BC"
+        map_view_body_rgb: [200, 196, 188]
+        note: Cool pale grey/white orbit line and icy off-white sphere with brownish fissures
+      physical_parameters:
+        mass_kg: 1.1149224e+21
+        mean_radius_km: 210
+        equatorial_radius_km: 210
+        polar_radius_km: 210
+        flattening: 0
+        equatorial_circumference_km: 1319.469
+        surface_area_km2: 554176.94
+        mean_density_g_cm3: 28.740754
+        surface_gravity_m_s2: 1.69
+        surface_gravity_g: 0.172
+        escape_velocity_km_s: 0.84183
+        sidereal_rotation_period_s: 19460
+        sidereal_rotation_period_days: 0.900926
+        solar_day_s: 19462.412
+        sidereal_rotational_velocity_m_s: 67.804
+        axial_tilt_deg: 0
+        synchronous_orbit_km: 683.69
+        sphere_of_influence_km: 119082.94
+        gravitational_parameter_km3_s2: 74.410815
+        atmosphere_present: false
+      orbital_parameters:
+        epoch: 0s UT
+        reference_plane: Kerbol reference plane (Kerbin orbit)
+        semi_major_axis_km: 90118820
+        semi_major_axis_au: 6.626462
+        periapsis_km: 66687926.8
+        apoapsis_km: 113549713.2
+        eccentricity: 0.26
+        inclination_deg: 6.15
+        longitude_of_ascending_node_deg: 50
+        argument_of_periapsis_deg: 260
+        mean_anomaly_deg: 179.9087
+        mean_anomaly_rad: 3.14
+        orbital_period_sidereal_s: 156992048
+        orbital_period_sidereal_days: 7268.1504
+        orbital_period_sidereal_earth_days: 1817.0376
+        orbital_period_synodic_s: 9776696.3
+        orbital_speed_min_km_s: 2.764
+        orbital_speed_max_km_s: 4.706
+        average_orbital_speed_km_s: 3.607
+        retrograde: false
+      moons: []

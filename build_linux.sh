@@ -7,4 +7,4 @@ if [ ! -x ".venv/bin/python" ]; then
 fi
 
 .venv/bin/pyinstaller --noconfirm --clean --onefile --name orbital-sim \
-  --add-data "solar_system_orbital_parameters.yaml:." main.py
+  --add-data "orbital-data-yaml:orbital-data-yaml" main.py
