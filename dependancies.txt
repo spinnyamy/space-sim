@@ -1,0 +1,10 @@
+uv
+pygame
+PyOpenGL
+PyYAML
+numpy
+pyinstaller
+
+# Linux build prerequisite: binutils (provides objdump for PyInstaller).
+# Linux OpenGL runtime prerequisite: libglu1-mesa.
+# Optional headless OpenGL smoke-test prerequisite: xvfb.
